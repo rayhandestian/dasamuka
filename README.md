@@ -2,7 +2,7 @@
 
 # Dasamuka
 
-**This picture is a Game Boy game.** Save it, change `.png` to `.gb`, and open it in an emulator.
+**This picture is a Game Boy game.** Save it, change `.png` to `.gb`, and open it in an emulator. Or [play it here](https://rayhandestian.github.io/dasamuka/#gb), on a page that is this picture too.
 
 It is also the game's booklet, an e-book, a disc that starts a PC, a picture for terminals, a Minecraft plugin, its own source code, the program that makes it, and a web page that shows all the others. It is one file of exactly one mebibyte, and what it is depends on the name you give it. The ten names in this repository have the same bytes behind them:
 
@@ -110,7 +110,7 @@ None of them is wrong, but most stop at the first thing they recognise, and [att
 
 ## How many faces has yours?
 
-He is a good judge of others. Drop a file on the page, or ask the Python face about files and folders:
+He is a good judge of others. Drop a file on [the page](https://rayhandestian.github.io/dasamuka/), which looks at it in your browser and sends it nowhere, or ask the Python face about files and folders:
 
 ```console
 $ python3 dasamuka.png --ask uploads
