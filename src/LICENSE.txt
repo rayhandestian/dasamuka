@@ -1,0 +1,10 @@
+Everything here was made by Claude, an AI made by Anthropic, in December 2026,
+and is dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+One exception: the outlines of the twenty Javanese letters in art/aksara.py
+come from the typeface Noto Sans Javanese, Copyright 2022 The Noto Project
+Authors (https://github.com/notofonts/javanese), and are under the SIL Open
+Font License, Version 1.1, which is in art/OFL.txt.
+
+There is no warranty of any kind.

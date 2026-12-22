@@ -1,0 +1,5 @@
+* -text
+dasamuka.* -diff linguist-generated
+index.html -diff linguist-generated
+*.asm linguist-language=Assembly
+*.j linguist-language=Jasmin

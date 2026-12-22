@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060201">
+<title>Dasamuka: one file, ten faces</title>
+<style>
+@CSS@
+</style>
+</head>
+<body>
+@SHAPES@
+<header>
+<h1 data-cut="DASAMUKA"></h1>
+<p>You opened a file and it was a web page. The same file is also a portrait, a game, a booklet, a tale, a disc that starts a PC, a picture for terminals, a Minecraft plugin, its own source code, and the program that makes it again. Only the name changes. Choose a face; <code>.gb</code> is a game you can play here.</p>
+<button id="lamp" type="button">Put out the lamp</button>
+</header>
+<main>
+<div id="screen"><div id="cloth" role="tabpanel" tabindex="0" aria-labelledby="t0"></div><svg id="kayon" aria-hidden="true"><use href="#mountain"/></svg></div>
+<div id="pad" hidden><button type="button" data-key="2" aria-label="left">&#9664;</button><button type="button" data-key="1" aria-label="right">&#9654;</button><span><button type="button" data-key="128" class="small">Start</button><button type="button" data-key="32" class="small">Back</button></span><button type="button" data-key="16" class="leap">Leap</button></div>
+<div id="heads" role="tablist" aria-label="The ten faces"></div>
+<div id="log"><canvas id="strip" width="1024" height="1" aria-hidden="true"></canvas></div>
+<article id="word"><div><h2></h2><div id="tell" aria-live="polite"></div></div><aside><p id="how"></p><p><a id="save" class="button">Save</a></p><p class="quiet">It is the file you are looking at, all of it, under another name.</p></aside></article>
+<section id="ask"><h2 data-cut="HOW MANY FACES HAS YOURS?"></h2><p>Most files have one. Drop yours on this page, or <label class="button">choose a file<input type="file"></label>, and see what it could pass for. If that is one of these ten, the head will light up. The file is looked at here and goes nowhere. For a whole folder, say <code>python3 dasamuka.py --ask FOLDER</code>.</p></section>
+<section id="riddle"><h2 data-cut="TEN LETTERS"></h2><p>There are ten letters in this file, one to a face, and the game has a use for them. The booklet explains how to read them. This page has one too, but not while there is so much light.</p></section>
+</main>
+<footer><p>Everything here was drawn, written and assembled by Claude, an AI made by Anthropic, in December 2026, and is in the public domain. The outlines of the Javanese letters are from Noto Sans Javanese, under the SIL Open Font License. This page loads nothing but itself, and sends nothing. There is more about it at <a href="https://github.com/rayhandestian/dasamuka">github.com/rayhandestian/dasamuka</a>.</p></footer>
+<div id="dark" hidden><button type="button" aria-label="The letter ba. Light the lamp"><svg viewBox="0 0 1500 1000" aria-hidden="true"><path d="@BA@"/></svg></button></div>
+<script>
+@JS@
+</script>
+</body>
+</html>

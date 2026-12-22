@@ -1,0 +1,14 @@
+name: Dasamuka
+version: '1'
+main: duta.Duta
+api-version: '1.13'
+description: He sends you his picture.
+commands:
+  dasamuka:
+    description: Get a map with his face on it.
+    usage: /dasamuka
+    permission: dasamuka.map
+permissions:
+  dasamuka.map:
+    description: May ask him for one.
+    default: true

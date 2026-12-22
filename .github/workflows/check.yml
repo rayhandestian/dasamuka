@@ -1,0 +1,50 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  again:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.14', ask: true}
+          - {os: ubuntu-latest, python: '3.x'}
+          - {os: ubuntu-latest, python: pypy3.11}
+          - {os: ubuntu-24.04, python: '3.8'}
+          - {os: ubuntu-24.04-arm, python: '3.x'}
+          - {os: windows-latest, python: '3.x'}
+          - {os: macos-latest, python: '3.x'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Programs to ask
+        if: matrix.ask
+        run: |
+          sudo apt-get update -q
+          for p in qpdf poppler-utils mupdf-tools genisoimage xorriso zsh mksh busybox epubcheck; do
+            sudo apt-get install -yq $p || echo "no $p here"
+          done
+          pip install pyboy pillow
+      - name: The file makes itself again
+        run: python dasamuka.png
+      - name: Is it all ten things?
+        run: python tests/check.py
+      - name: Open the disc (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p /tmp/disc
+          hdiutil attach -mountpoint /tmp/disc dasamuka.iso
+          ls -l /tmp/disc
+          python tests/check.py --mounted /tmp/disc
+      - name: Open the disc (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $d = (Mount-DiskImage -ImagePath "$PWD\dasamuka.iso" -PassThru | Get-Volume).DriveLetter
+          Get-ChildItem "${d}:\"
+          python tests/check.py --mounted "${d}:\"

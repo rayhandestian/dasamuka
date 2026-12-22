@@ -1,0 +1,23 @@
+<meta charset="windows-1252"><title>Dasamuka: one file, ten faces</title><meta name="viewport" content="width=device-width">
+<meta name="description" content="One file that is a picture, a game, a booklet, a page, and six other things.">
+<meta property="og:title" content="Dasamuka: one file, ten faces"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://raw.githubusercontent.com/rayhandestian/dasamuka/main/docs/card.png">
+<style>body{background:#0b0503;font-size:0}plaintext{display:none}
+body:before{content:"Lighting the lamp. If nobody comes, this browser is too old for him, or runs no scripts.";
+display:block;margin:40vh 10vw;font:20px Georgia,serif;color:#e8a850;animation:a 3s steps(1)}@keyframes a{0%{opacity:0}}</style><script>
+onload=async b=>{let d=document,p=atob("@P@"),t,O=@O@,u=location.href.split("#")[0];
+if(/^http/.test(u)&&!O)try{b=new Uint8Array(await(await fetch(u)).arrayBuffer())}catch(e){};
+if(!b||b[1]!=80||b[41]!=10){t=d.querySelector("plaintext").textContent;
+let w=new TextDecoder("windows-1252").decode(Uint8Array.from({length:32},(_,i)=>i+128)),k=@K@,n=t.indexOf("\n@@NL")+5,j=O,i=0,c,v,
+q=p+[...d.querySelectorAll("meta,title,style,script")].map(e=>e.outerHTML).join("")+"<plaintext>";
+b=new Uint8Array(1<<20);
+for(c of q)b[j++]=c.charCodeAt();
+for(;i<t.length;i++){c=t.charCodeAt(i);
+if(c==10){v=((t.charCodeAt(n+(k/3|0))-65)/3**(k++%3)|0)%3;
+if(v)b[j++]=13;
+if(v!=1)b[j++]=10}else b[j++]=c==65533?0:c<256?c:128+w.indexOf(t[i])}
+if(O)b.set(b.slice(@R@,@R@+32768)),b.part=1}
+dasa=b;
+t=await new Response(new Blob([b.slice(@A@,@B@)]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+d.open();d.write(t);d.close()}
+</script><plaintext>
