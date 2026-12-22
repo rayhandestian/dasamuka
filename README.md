@@ -132,6 +132,8 @@ What it misses, as far as I know: tags in unusual places, scripts in the middle 
 
 Tried, and works: Chrome, Firefox and WebKitGTK, from a disk and from a server; SameBoy and PyBoy, in colour and in grey, and mGBA; Evince, Chrome's PDF viewer, MuPDF, Ghostscript and qpdf; calibre; QEMU; isoinfo, xorriso and bsdtar; dash, bash (3.2 as well), zsh, mksh, posh and BusyBox; Java 8, 11, 17, 21 and 25; Info-ZIP. The nine files on the disc: epubcheck and qpdf have no complaints.
 
+[GitHub's machines](https://github.com/rayhandestian/dasamuka/actions/workflows/check.yml) try it after every change. On Windows, macOS and Linux on ARM they make the same file byte for byte and run its Java and shell faces, and Windows and macOS open the disc and find the nine files on it.
+
 Known not to work:
 
 - 7-Zip and bsdtar take `.zip`, `.jar` and `.epub` for the disc, and show you that. `7z x -tzip dasamuka.zip` makes 7-Zip look again.
@@ -141,7 +143,7 @@ Known not to work:
 - `ksh93` prints nothing. Other shells want a file to read: `cat dasamuka.sh | sh` has no face to show.
 - A real Game Boy checks a cartridge for its maker's trademark before it starts, and this one carries its own face and name instead. `rgbfix -v` from [RGBDS](https://rgbds.gbdev.io) puts the trademark in; do that to `game.gb`, which is in the archive, because in the big file it upsets a checksum that belongs to the picture.
 
-Not tried, because I had none of it: real hardware of any kind, macOS, a live Minecraft server, and Windows itself, though Python for Windows makes the same file under Wine. The plugin has run on MockBukkit, a stand-in for one, with the API of Paper 1.21.11.
+Not tried: real hardware of any kind, a live Minecraft server, and, on Windows and macOS, anything that somebody has to look at. The plugin has run on MockBukkit, a stand-in for a server, with the API of Paper 1.21.11.
 
 ## Others who do this
 
